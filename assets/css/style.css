@@ -36,6 +36,10 @@
   --nav-height: 80px;
 }
 
+.rounded-lg {
+  border-radius: var(--border-radius-lg) !important;
+}
+
 /* Base resets & styles */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -349,6 +353,39 @@ img {
   padding: 0;
 }
 
+.mobile-nav-links .nav-link {
+  font-size: 1.3rem !important;
+  padding: 10px 0 !important;
+  display: flex !important;
+  width: 100% !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.mobile-nav-links .nav-dropdown {
+  position: relative !important;
+  top: auto !important;
+  left: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding-left: 20px !important;
+  background-color: transparent !important;
+  margin-top: 10px !important;
+  width: 100% !important;
+}
+
+.mobile-nav-links .dropdown-link {
+  font-size: 1.1rem !important;
+  color: var(--text-secondary) !important;
+  padding: 8px 0 !important;
+}
+
+.mobile-nav-links .dropdown-link:hover,
+.mobile-nav-links .dropdown-link.active {
+  background-color: transparent !important;
+  color: var(--color-accent) !important;
+}
+
 .mobile-nav-link {
   font-family: var(--font-headings);
   font-size: 1.3rem;
@@ -448,6 +485,20 @@ img {
   transform: translateY(-2px);
   box-shadow: 0 8px 16px var(--color-blue-glow);
 }
+
+.btn-outline-camp {
+  background-color: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-outline-camp:hover {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px var(--color-orange-glow);
+}
+
 
 .btn-nav {
   padding: 8px 20px;
@@ -997,15 +1048,17 @@ img {
   display: flex;
   gap: 10px;
   margin-top: 20px;
+  align-items: center;
 }
 
 .form-input {
   flex-grow: 1;
+  height: 46px;
   background-color: var(--bg-primary);
   border: 1px solid var(--border-color);
   color: var(--text-primary);
   border-radius: var(--border-radius);
-  padding: 10px 15px;
+  padding: 0 15px;
   outline: none;
   transition: var(--transition-smooth);
 }
@@ -1015,12 +1068,27 @@ img {
 }
 
 .btn-newsletter {
-  padding: 10px 20px;
+  height: 46px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-newsletter svg {
   transform: rotate(90deg);
   transition: var(--transition-smooth);
+}
+
+/* Responsive adjustments for narrow screen width layouts */
+@media (max-width: 1200px) {
+  .newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .newsletter-form .btn-newsletter {
+    width: 100%;
+  }
 }
 
 .footer-bottom {
@@ -1077,10 +1145,38 @@ img {
 .page-banner {
   padding: 140px 0 80px;
   background-color: var(--bg-surface);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border-bottom: 1px solid var(--border-color);
   position: relative;
   overflow: hidden;
   text-align: center;
+}
+
+/* Ensure text in page-banner is readable on dark background images */
+.page-banner .banner-title {
+  color: #FFFFFF !important;
+}
+
+.page-banner .breadcrumb-list {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.page-banner .breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.page-banner .breadcrumb-item a:hover {
+  color: var(--color-accent) !important;
+}
+
+.page-banner .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.page-banner .breadcrumb-item.active {
+  color: #FFFFFF !important;
 }
 
 /* ==========================================================================
@@ -1707,6 +1803,11 @@ img {
 .brand-logo:hover .brand-logo-icon {
   transform: rotate(180deg);
 }
+
+.brand-logo-spike {
+  stroke: var(--color-primary) !important;
+}
+
 
 /* ==========================================================================
    Athlete Showcase / Commitments Cards

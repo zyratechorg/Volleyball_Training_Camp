@@ -908,17 +908,29 @@ img {
    Recruiting Focus Section
    ========================================================================== */
 .recruiting-banner {
-  background-color: var(--bg-surface);
+  background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.95) 100%), url('../images/hero/hero-bg-2.png');
+  background-size: cover;
+  background-position: center;
   border-radius: var(--border-radius-lg);
-  border: 1px solid var(--border-color);
+  border: none;
   overflow: hidden;
   position: relative;
+  color: #FFFFFF;
+}
+
+.recruiting-banner h2 {
+  color: #FFFFFF !important;
+}
+
+.recruiting-banner p {
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .recruiting-badge {
   display: inline-block;
-  background-color: var(--color-primary);
+  background-color: rgba(255, 255, 255, 0.15);
   color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   font-family: var(--font-headings);
   font-weight: 500;
   text-transform: uppercase;
@@ -926,6 +938,61 @@ img {
   border-radius: 20px;
   font-size: 0.8rem;
   margin-bottom: 20px;
+}
+
+.recruiting-banner .glass-card {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+.recruiting-banner .glass-card h3 {
+  color: #FFFFFF !important;
+}
+
+.recruiting-banner .glass-card .text-secondary {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.recruiting-banner .btn-secondary-camp {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+.recruiting-banner .btn-secondary-camp:hover {
+  background-color: #FFFFFF !important;
+  color: #1E3A8A !important;
+  border-color: #FFFFFF !important;
+}
+
+/* Package Features List in Cards */
+.package-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 1.5rem auto;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  align-self: center;
+}
+
+.package-features li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.package-features li svg {
+  flex-shrink: 0;
+  fill: var(--color-accent);
+  width: 16px;
+  height: 16px;
 }
 
 /* ==========================================================================
